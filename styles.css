@@ -246,8 +246,14 @@ h1 {
 }
 
 .hero-shot-cellar { animation: photo-arrive .6s .1s var(--ease-out) both; }
-.hero-shot-food { animation: photo-arrive .6s .22s var(--ease-out) both; }
 .hero-shot-food img { object-position: 52% center; }
+.hero-shot-food img.plate-arriving { animation: plate-arrive .78s var(--ease-out) both; }
+
+@keyframes plate-arrive {
+  from { transform: rotate(-35deg) scale(1.92); }
+  66% { transform: rotate(-9deg) scale(1.28); }
+  to { transform: none; }
+}
 
 @keyframes photo-arrive {
   from { opacity: .45; transform: translateY(10px); }
@@ -595,7 +601,7 @@ details[open] .detail-icon::after { transform: rotate(0); }
 
   .hero-shot-main { grid-column: span 2; grid-row: auto; }
   .hero-shot-main img { object-position: 51% 48%; transform: none; }
-  .hero-shot-cellar, .hero-shot-food { animation: none; }
+  .hero-shot-cellar { animation: none; }
 
   .menu-layout, .reviews-layout, .visit-layout { grid-template-columns: 1fr; gap: 26px; }
   .menu-intro .text-link { margin-top: 4px; }
