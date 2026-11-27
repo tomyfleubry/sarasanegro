@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="Vista del salón de Sarasanegro con sus lámparas encendidas">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="site.js?v=2" defer></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -124,9 +124,31 @@
           <p class="menu-source">Precios en pesos argentinos. <a class="inline-link" href="https://sarasanegro.glide.page/">Consultá la carta oficial.</a></p>
         </div>
       </div>
-      <figure class="shell kitchen-frame" data-photo-reveal>
-        <img src="assets/cocina.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Cocinero de Sarasanegro trabajando en la cocina">
-      </figure>
+      <section class="shell dining-sequence" aria-labelledby="dining-title">
+        <h2 id="dining-title">De la cocina a la mesa</h2>
+        <div class="sequence-track" data-dining-sequence>
+          <ol class="sequence-frames" role="list">
+            <li class="sequence-slide is-current">
+              <figure>
+                <img src="assets/cocina.webp" width="1440" height="960" loading="lazy" decoding="async" alt="Cocinero de Sarasanegro trabajando en la cocina">
+                <figcaption>En la cocina</figcaption>
+              </figure>
+            </li>
+            <li class="sequence-slide">
+              <figure>
+                <img src="assets/plato.webp" width="940" height="626" loading="lazy" decoding="async" alt="Preparaciones emplatadas al centro de platos blancos">
+                <figcaption>El emplatado</figcaption>
+              </figure>
+            </li>
+            <li class="sequence-slide">
+              <figure>
+                <img src="assets/mesa.webp" width="1050" height="1050" loading="lazy" decoding="async" alt="Mesa servida con platos, copas y pan en Sarasanegro">
+                <figcaption>En la mesa</figcaption>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
     </section>
 
     <section class="place" id="el-lugar" aria-labelledby="place-title">
