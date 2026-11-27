@@ -8,13 +8,13 @@ Propuesta web de Nexvia para Sarasanegro, restaurante de cocina de mar en Mar de
 - Instrument Serif en títulos y DM Sans en navegación, precios y datos de lectura. El nombre del restaurante se compone como texto.
 - Portada con una cuadrícula asimétrica. El salón ocupa la imagen principal, la cava y los platos completan el mosaico. En pantallas angostas la identidad, la reserva y la foto principal aparecen primero.
 - La carta presenta grupos desplegables con HTML nativo. La degustación tiene sus siete pasos y su precio publicado. La carta oficial da acceso a vinos, bebidas e infusiones.
-- El título se revela al entrar. En el mosaico, la foto del emplatado gira 35° y recupera su encuadre en 780 ms. El giro se dispara una sola vez cuando se ve la foto, en escritorio y celular, y se omite con movimiento reducido o sin JavaScript.
+- El título se revela al entrar. La foto del emplatado conserva un encuadre fijo en el mosaico.
 - Después de la carta, «De la cocina a la mesa» mantiene fijo el marco en escritorio mientras el desplazamiento encadena tres fotos reales con fundidos. La secuencia acompaña el desplazamiento en ambos sentidos. En celular, sin JavaScript y con movimiento reducido se muestran las tres fotos sin fijación. La galería conserva su desplazamiento con ajuste nativo y botones.
 - El mapa está embebido y tiene enlace directo a la ficha. El sitio es estático y usa rutas relativas para GitHub Pages.
 
 Referencias visuales del estudio [LCS, mosaico gastronómico](https://www.tiktok.com/@lcsdesignstudio/photo/7695211598603963669) y [LCS, portada y profundidad en capas](https://www.tiktok.com/@lcsdesignstudio/photo/7693790922756214068).
 
-Referencias de movimiento [Capa Zero, desplazamiento con marco fijo](https://www.tiktok.com/@capazeroo/video/7712869300029148434) y [Capa Zero, giro de la mesa en Bruma](https://www.tiktok.com/@capazeroo/video/7711866368429264180).
+Referencia de movimiento [Capa Zero, desplazamiento con marco fijo](https://www.tiktok.com/@capazeroo/video/7712869300029148434).
 
 ## Fuentes verificadas el 27 de noviembre de 2026
 
@@ -35,7 +35,7 @@ La galería de la ficha de Woki separa cinco **Fotos del restaurante** de las fo
 | --- | --- | --- |
 | `assets/salon.webp`, `assets/salon-movil.webp` y `assets/compartir.jpg` | 1, salón con lámparas y arco | Portada, vista previa para compartir y galería |
 | `assets/cava.webp` | 2, mesa entre estantes de vinos | Portada y galería |
-| `assets/plato.webp` | 3, platos emplatados sobre una mesada en toma oblicua | Giro en la portada, secuencia y galería |
+| `assets/plato.webp` | 3, platos emplatados sobre una mesada | Portada, secuencia y galería |
 | `assets/mesa.webp` | 4, mesa servida con platos y copas | Secuencia y galería |
 | `assets/cocina.webp` | 5, cocinero en la cocina | Secuencia después de la carta |
 
@@ -54,4 +54,3 @@ Fuente de las cinco imágenes [ficha de Sarasanegro, galería «Fotos del restau
 - Pruebas de teclado, enlaces de WhatsApp, carga de imágenes, carta desplegable, galería, modo sin JavaScript y preferencia de movimiento reducido.
 - Auditoría automatizada con axe en los elementos de la página. Google administra el contenido del mapa embebido.
 - Secuencia verificada en Chrome en ambos sentidos, incluida la salida del marco fijo. Las fotos se ven sin fijación en 320 y 390 px, en ventanas bajas, sin JavaScript y con movimiento reducido. Se revisaron los encuadres y el contraste de los pies de foto.
-- Giro comprobado en ocho tamaños entre 320 y 1920 px. Verificación de 35°, 780 ms, una sola reproducción, recorte sin bordes vacíos y foto estática con movimiento reducido o sin JavaScript.

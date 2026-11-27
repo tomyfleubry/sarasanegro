@@ -2,26 +2,6 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktopMotion = window.matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)");
 const heroMosaic = document.querySelector(".hero-mosaic");
 
-if ("IntersectionObserver" in window && !reduceMotion.matches) {
-  const foodFrame = heroMosaic.querySelector(".hero-shot-food");
-  const foodPhoto = foodFrame.querySelector("img");
-  const plateObserver = new IntersectionObserver(([entry], observer) => {
-    if (entry.intersectionRatio < 0.35) return;
-
-    observer.disconnect();
-    const turnPlate = () => {
-      if (foodPhoto.naturalWidth) foodPhoto.classList.add("plate-arriving");
-    };
-    if (foodPhoto.complete) {
-      turnPlate();
-    } else {
-      foodPhoto.addEventListener("load", turnPlate, { once: true });
-    }
-  }, { threshold: 0.35 });
-
-  plateObserver.observe(foodFrame);
-}
-
 let driftFrame = 0;
 
 function updateHeroDrift() {

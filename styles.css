@@ -247,13 +247,6 @@ h1 {
 
 .hero-shot-cellar { animation: photo-arrive .6s .1s var(--ease-out) both; }
 .hero-shot-food img { object-position: 52% center; }
-.hero-shot-food img.plate-arriving { animation: plate-arrive .78s var(--ease-out) both; }
-
-@keyframes plate-arrive {
-  from { transform: rotate(-35deg) scale(1.92); }
-  66% { transform: rotate(-9deg) scale(1.28); }
-  to { transform: none; }
-}
 
 @keyframes photo-arrive {
   from { opacity: .45; transform: translateY(10px); }
