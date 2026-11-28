@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="Vista del salón de Sarasanegro con sus lámparas encendidas">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="site.js?v=5" defer></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -37,11 +37,32 @@
   </header>
 
   <main id="contenido">
-    <section class="hero shell" aria-labelledby="hero-title">
+    <section class="salon-intro" aria-labelledby="hero-title">
+      <div class="salon-stage">
+        <picture class="salon-portal" aria-hidden="true">
+          <source media="(max-width: 760px)" srcset="assets/salon-movil.webp">
+          <img src="assets/salon.webp" width="1560" height="1040" fetchpriority="high" alt="">
+        </picture>
+        <h1 class="salon-mark" id="hero-title" aria-label="Sarasanegro">
+          <svg viewBox="0 0 4115 961" aria-hidden="true" focusable="false">
+            <use href="assets/sarasanegro-wordmark.svg#lettering"/>
+          </svg>
+        </h1>
+        <div class="salon-caption shell">
+          <div>
+            <p class="eyebrow">Mar del Plata</p>
+            <p class="salon-tagline">Cocina de mar</p>
+          </div>
+          <a class="button button-outline salon-enter" href="#portada">Conocé el salón <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero shell" id="portada" aria-labelledby="portada-title">
       <div class="hero-copy">
         <p class="eyebrow hero-location">Mar del Plata</p>
         <div class="hero-title-wrap">
-          <h1 id="hero-title">Sarasanegro</h1>
+          <h2 id="portada-title">Sarasanegro</h2>
         </div>
         <p class="hero-subtitle">Cocina de mar</p>
         <p class="hero-description">Producto fresco y de estación, en San Martín 3458.</p>
@@ -53,7 +74,7 @@
 
       <div class="hero-mosaic">
         <div class="hero-shot hero-shot-main">
-          <img src="assets/salon.webp" srcset="assets/salon-movil.webp 720w, assets/salon.webp 1560w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 54vw, 42vw" width="1560" height="1040" fetchpriority="high" alt="Salón de Sarasanegro con lámparas cálidas, paredes de ladrillo y un arco">
+          <img src="assets/salon.webp" srcset="assets/salon-movil.webp 720w, assets/salon.webp 1560w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 54vw, 42vw" width="1560" height="1040" alt="Salón de Sarasanegro con lámparas cálidas, paredes de ladrillo y un arco">
         </div>
         <div class="hero-shot hero-shot-cellar">
           <img src="assets/cava.webp" width="960" height="640" alt="Mesa de la cava, rodeada de estantes con botellas">

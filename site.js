@@ -1,12 +1,119 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const desktopMotion = window.matchMedia("(min-width: 761px) and (prefers-reduced-motion: no-preference)");
 const heroMosaic = document.querySelector(".hero-mosaic");
+const salonIntro = document.querySelector(".salon-intro");
+const salonStage = salonIntro.querySelector(".salon-stage");
+const salonMark = salonIntro.querySelector(".salon-mark svg");
+const salonEnter = salonIntro.querySelector(".salon-enter");
+
+// Centro y dimensiones de la contraforma de la O en el SVG del nombre.
+const salonArtwork = { width: 4115, height: 961, x: 3927, y: 484.5, rx: 101, ry: 235 };
+let salonFrame = 0;
+let salonGeometry;
+let lastSalonProgress = -1;
+
+function updateSalonIntro() {
+  salonFrame = 0;
+  const { header, travel, width, height, unit, x, y, rx, ry, focusX, focusY, fill } = salonGeometry;
+  const distance = header - salonIntro.getBoundingClientRect().top;
+  const progress = Math.max(0, Math.min(1, (distance - 1) / (travel * 0.86)));
+  if (progress === lastSalonProgress) return;
+  lastSalonProgress = progress;
+
+  const pan = progress * progress * (3 - 2 * progress);
+  const centerX = x + (focusX - x) * pan;
+  const centerY = y + (focusY - y) * pan;
+  const zoom = fill ** progress;
+  const opacity = Math.max(0, Math.min(1, (0.92 - progress) / 0.16));
+  const viewScale = unit * zoom;
+
+  salonMark.setAttribute("viewBox", [
+    salonArtwork.x - centerX / viewScale,
+    salonArtwork.y - centerY / viewScale,
+    width / viewScale,
+    height / viewScale,
+  ].join(" "));
+  salonStage.style.setProperty("--salon-x", `${centerX}px`);
+  salonStage.style.setProperty("--salon-y", `${centerY}px`);
+  salonStage.style.setProperty("--salon-rx", `${rx * zoom}px`);
+  salonStage.style.setProperty("--salon-ry", `${ry * zoom}px`);
+  salonStage.style.setProperty("--salon-word-opacity", opacity);
+  salonStage.style.setProperty("--salon-photo-scale", 1 + (1 - progress) * 0.12);
+}
+
+function measureSalonIntro() {
+  const width = salonStage.clientWidth;
+  const height = salonStage.clientHeight;
+  const unit = Math.min(width * 0.91, 1490) / salonArtwork.width;
+  const rx = salonArtwork.rx * unit;
+  const ry = salonArtwork.ry * unit;
+  const focusX = width * (width / height > 1.5 ? 0.68 : 0.55);
+  const focusY = height * 0.46;
+
+  salonGeometry = {
+    header: parseFloat(getComputedStyle(salonStage).top),
+    travel: salonIntro.offsetHeight - height,
+    width,
+    height,
+    unit,
+    x: width * 0.5 + (salonArtwork.x - salonArtwork.width / 2) * unit,
+    y: height * 0.44 + (salonArtwork.y - salonArtwork.height / 2) * unit,
+    rx,
+    ry,
+    focusX,
+    focusY,
+    fill: 1.03 * Math.hypot(
+      Math.max(focusX, width - focusX) / rx,
+      Math.max(focusY, height - focusY) / ry,
+    ),
+  };
+  lastSalonProgress = -1;
+  updateSalonIntro();
+}
+
+function requestSalonIntro() {
+  if (!salonFrame) salonFrame = window.requestAnimationFrame(updateSalonIntro);
+}
+
+function syncSalonIntro() {
+  const active = !reduceMotion.matches && CSS.supports("clip-path", "ellipse(1px 1px at 1px 1px)");
+  salonIntro.toggleAttribute("data-salon-motion", active);
+
+  if (active) {
+    measureSalonIntro();
+    window.addEventListener("scroll", requestSalonIntro, { passive: true });
+    window.addEventListener("resize", measureSalonIntro);
+    return;
+  }
+
+  window.removeEventListener("scroll", requestSalonIntro);
+  window.removeEventListener("resize", measureSalonIntro);
+  window.cancelAnimationFrame(salonFrame);
+  salonFrame = 0;
+  salonGeometry = undefined;
+  salonMark.setAttribute("viewBox", `0 0 ${salonArtwork.width} ${salonArtwork.height}`);
+}
+
+salonEnter.addEventListener("click", (event) => {
+  if (!salonGeometry || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const start = window.scrollY + salonIntro.getBoundingClientRect().top - salonGeometry.header;
+  const target = start + salonGeometry.travel * 0.90;
+  if (window.scrollY >= target - 3) return;
+
+  event.preventDefault();
+  window.scrollTo({ top: target, behavior: "smooth" });
+});
+
+reduceMotion.addEventListener("change", syncSalonIntro);
+syncSalonIntro();
 
 let driftFrame = 0;
 
 function updateHeroDrift() {
   driftFrame = 0;
-  const distance = Math.min(16, Math.max(0, window.scrollY) * 0.032);
+  const offset = heroMosaic.closest(".hero").getBoundingClientRect().top;
+  const distance = Math.min(16, Math.max(0, -offset) * 0.032);
   heroMosaic.style.setProperty("--hero-drift", `${distance}px`);
 }
 
