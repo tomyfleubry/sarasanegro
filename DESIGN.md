@@ -6,8 +6,8 @@ Propuesta web de Nexvia para Sarasanegro, restaurante de cocina de mar en Mar de
 
 - Identidad en negro `#10100F` y marfil `#F6F3ED`, según el perfil del restaurante. Gris cálido `#C9C1B5` para texto sobre oscuro, `#60584F` sobre claro y arena `#D9BD9C` como acento. El flotante usa `#25D366` con el ícono blanco suministrado por Tomás.
 - Instrument Serif en títulos y DM Sans en navegación, precios y datos de lectura. El nombre de la apertura se dibuja en SVG a partir de Instrument Serif y conserva un nombre accesible.
-- La apertura muestra el nombre grande y anticipa la foto real en el hueco de la O final. Un tramo de entre 295 y 520 px de desplazamiento amplía esa abertura hasta mostrar la foto del salón a sangre. El encuadre del zoom toma como referencia el arco de la foto y `Conocé el salón` avanza hasta la imagen revelada.
-- La barra conserva el acceso a **Reservá** durante el zoom. Con JavaScript desactivado o movimiento reducido, la apertura muestra el nombre y la foto completos desde el inicio. El mosaico de salón, cava y platos continúa debajo.
+- La apertura muestra el nombre grande y recorta la foto real con el contorno SVG interior de la O final. El recorte sigue al nombre durante el zoom y se extiende una fracción de píxel bajo el trazo para evitar bordes negros. Un tramo de entre 295 y 520 px de desplazamiento amplía esa abertura hasta mostrar la foto del salón a sangre. El encuadre toma como referencia el arco y `Conocé el salón` avanza hasta la imagen revelada.
+- La barra conserva el acceso a **Reservá** durante el zoom. Con JavaScript desactivado o movimiento reducido, la apertura muestra el nombre y la foto completos desde el inicio. El mosaico de la pesca, la cocina y el plato servido continúa debajo.
 - La carta presenta grupos desplegables con HTML nativo. La degustación tiene sus siete pasos y su precio publicado. La carta oficial da acceso a vinos, bebidas e infusiones.
 - El título se revela al entrar. La foto del emplatado conserva un encuadre fijo en el mosaico.
 - Después de la carta, «De la cocina a la mesa» mantiene fijo el marco en escritorio mientras el desplazamiento encadena tres fotos reales con fundidos. La secuencia acompaña el desplazamiento en ambos sentidos. En celular, sin JavaScript y con movimiento reducido se muestran las tres fotos sin fijación. La galería conserva su desplazamiento con ajuste nativo y botones.
@@ -30,17 +30,20 @@ Referencias de movimiento [MOTION/LAB, Zoom-through Hero](https://motionlab.one/
 
 ## Fotografías
 
-La galería de la ficha de Woki separa cinco **Fotos del restaurante** de las fotos de comensales. Todas las imágenes de la página corresponden a esas cinco fotos, optimizadas en WebP. La foto del salón tiene una segunda versión para pantallas angostas.
+La página muestra diez tomas distintas de Sarasanegro, optimizadas en WebP. La foto de la apertura tiene un recorte para pantallas angostas y otro para las vistas previas al compartir. Cero fotos de stock.
 
-| Archivo | Foto de la ficha | Uso |
+| Archivo | Uso | Fuente |
 | --- | --- | --- |
-| `assets/salon.webp`, `assets/salon-movil.webp` y `assets/compartir.jpg` | 1, salón con lámparas y arco | Portada, vista previa para compartir y galería |
-| `assets/cava.webp` | 2, mesa entre estantes de vinos | Portada y galería |
-| `assets/plato.webp` | 3, platos emplatados sobre una mesada | Portada, secuencia y galería |
-| `assets/mesa.webp` | 4, mesa servida con platos y copas | Secuencia y galería |
-| `assets/cocina.webp` | 5, cocinero en la cocina | Secuencia después de la carta |
-
-Fuente de las cinco imágenes [ficha de Sarasanegro, galería «Fotos del restaurante»](https://www.wokiapp.com/restaurante/sarasanegro). Cero fotos de stock.
+| `salon.webp`, `salon-movil.webp` y `compartir.jpg` | Apertura con el arco y vista previa al compartir | [Woki, foto 1 del restaurante](https://www.wokiapp.com/restaurante/sarasanegro) |
+| `plato-servicio.webp` | Plato servido en el mosaico | [Bacap, crédito a @Sarasanegro](https://bacap.com.ar/2023/12/19/sarasanegro-veinte-anos-de-un-clasico-de-la-gastronomia/) |
+| `equipo-cocina.webp` | Tres cocineros en el mosaico | [Canal 26, crédito a Instagram @sarasanegro](https://www.canal26.com/turismo/2026/02/12/mudanza-con-historia-el-mejor-restaurante-de-mar-del-plata-se-traslada-a-un-chalet-emblematico/) |
+| `pesca.webp` | Pescado sobre madera en el mosaico | [TN, crédito a Instagram de Sarasanegro](https://tn.com.ar/sociedad/2021/01/06/manjares-de-mar-los-tres-mejores-chefs-de-mar-del-plata-nos-cuentan-las-claves-de-su-exito/) |
+| `cocina.webp` | Cocinero en la secuencia | [Woki, foto 5 del restaurante](https://www.wokiapp.com/restaurante/sarasanegro) |
+| `plato.webp` | Emplatado en la secuencia | [Woki, foto 3 del restaurante](https://www.wokiapp.com/restaurante/sarasanegro) |
+| `mesa.webp` | Mesa servida en la secuencia | [Woki, foto 4 del restaurante](https://www.wokiapp.com/restaurante/sarasanegro) |
+| `salon-mesas.webp` | Vista frontal del salón en la galería | [Canal 26, crédito a Instagram @sarasanegro](https://www.canal26.com/turismo/2026/02/12/mudanza-con-historia-el-mejor-restaurante-de-mar-del-plata-se-traslada-a-un-chalet-emblematico/) |
+| `cava.webp` | Mesa de la cava en la galería | [Woki, foto 2 del restaurante](https://www.wokiapp.com/restaurante/sarasanegro) |
+| `fernanda-cava.webp` | Retrato de Fernanda Sarasa en la galería | [Bacap, crédito a @sarasanegro](https://bacap.com.ar/2023/12/19/sarasanegro-veinte-anos-de-un-clasico-de-la-gastronomia/) |
 
 ## Datos pendientes de verificación
 
@@ -56,3 +59,4 @@ Fuente de las cinco imágenes [ficha de Sarasanegro, galería «Fotos del restau
 - Auditoría automatizada con axe en los elementos de la página. Google administra el contenido del mapa embebido.
 - Secuencia verificada en Chrome en ambos sentidos, incluida la salida del marco fijo. Las fotos se ven sin fijación en 320 y 390 px, en ventanas bajas, sin JavaScript y con movimiento reducido. Se revisaron los encuadres y el contraste de los pies de foto.
 - Apertura del salón verificada en seis anchos de 320 a 1920 px. Se comprobó que el zoom sea reversible, cubra la pantalla, permita llegar a la carta directamente y mantenga la reserva visible. Se revisaron la nitidez del contorno SVG, la separación del flotante y la versión estática.
+- En la revisión del recorte se comprobó en Chrome, de 320 a 1920 px, que la foto llega al borde interior de la O y llena la pantalla al finalizar el zoom. Las diez imágenes de la página cargan en todos los tamaños revisados.

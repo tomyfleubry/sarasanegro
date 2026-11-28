@@ -4,17 +4,18 @@ const heroMosaic = document.querySelector(".hero-mosaic");
 const salonIntro = document.querySelector(".salon-intro");
 const salonStage = salonIntro.querySelector(".salon-stage");
 const salonMark = salonIntro.querySelector(".salon-mark svg");
+const salonAperture = salonIntro.querySelector("#salon-aperture path");
 const salonEnter = salonIntro.querySelector(".salon-enter");
 
 // Centro y dimensiones de la contraforma de la O en el SVG del nombre.
-const salonArtwork = { width: 4115, height: 961, x: 3927, y: 484.5, rx: 101, ry: 235 };
+const salonArtwork = { width: 4115, height: 961, x: 3927, y: 484.5, rx: 104, ry: 237.5 };
 let salonFrame = 0;
 let salonGeometry;
 let lastSalonProgress = -1;
 
 function updateSalonIntro() {
   salonFrame = 0;
-  const { header, travel, width, height, unit, x, y, rx, ry, focusX, focusY, fill } = salonGeometry;
+  const { header, travel, width, height, unit, x, y, focusX, focusY, fill } = salonGeometry;
   const distance = header - salonIntro.getBoundingClientRect().top;
   const progress = Math.max(0, Math.min(1, (distance - 1) / (travel * 0.86)));
   if (progress === lastSalonProgress) return;
@@ -33,10 +34,9 @@ function updateSalonIntro() {
     width / viewScale,
     height / viewScale,
   ].join(" "));
-  salonStage.style.setProperty("--salon-x", `${centerX}px`);
-  salonStage.style.setProperty("--salon-y", `${centerY}px`);
-  salonStage.style.setProperty("--salon-rx", `${rx * zoom}px`);
-  salonStage.style.setProperty("--salon-ry", `${ry * zoom}px`);
+  // La foto se extiende una fracción de píxel por debajo del trazo de la O.
+  const apertureScale = viewScale + 0.45 / salonArtwork.rx;
+  salonAperture.setAttribute("transform", `translate(${centerX} ${centerY}) scale(${apertureScale})`);
   salonStage.style.setProperty("--salon-word-opacity", opacity);
   salonStage.style.setProperty("--salon-photo-scale", 1 + (1 - progress) * 0.12);
 }
@@ -58,8 +58,6 @@ function measureSalonIntro() {
     unit,
     x: width * 0.5 + (salonArtwork.x - salonArtwork.width / 2) * unit,
     y: height * 0.44 + (salonArtwork.y - salonArtwork.height / 2) * unit,
-    rx,
-    ry,
     focusX,
     focusY,
     fill: 1.03 * Math.hypot(
@@ -76,7 +74,7 @@ function requestSalonIntro() {
 }
 
 function syncSalonIntro() {
-  const active = !reduceMotion.matches && CSS.supports("clip-path", "ellipse(1px 1px at 1px 1px)");
+  const active = !reduceMotion.matches && CSS.supports("clip-path", "url(#salon-aperture)");
   salonIntro.toggleAttribute("data-salon-motion", active);
 
   if (active) {

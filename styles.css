@@ -180,6 +180,11 @@ button { color: inherit; font: inherit; }
   background: var(--ink);
 }
 
+.salon-clip {
+  position: absolute;
+  pointer-events: none;
+}
+
 .salon-portal {
   position: absolute;
   inset: 0;
@@ -257,7 +262,7 @@ button { color: inherit; font: inherit; }
 }
 
 .salon-intro[data-salon-motion] .salon-portal {
-  clip-path: ellipse(var(--salon-rx) var(--salon-ry) at var(--salon-x) var(--salon-y));
+  clip-path: url(#salon-aperture);
 }
 
 .salon-intro[data-salon-motion] .salon-portal img {
@@ -360,8 +365,8 @@ h1, h2 {
   transform: translate3d(0, var(--hero-drift, 0px), 0) scale(1.07);
 }
 
-.hero-shot-cellar { animation: photo-arrive .6s .1s var(--ease-out) both; }
-.hero-shot-food img { object-position: 52% center; }
+.hero-shot-kitchen { animation: photo-arrive .6s .1s var(--ease-out) both; }
+.hero-shot-kitchen img { object-position: center 45%; }
 
 @keyframes photo-arrive {
   from { opacity: .45; transform: translateY(10px); }
@@ -588,6 +593,7 @@ details[open] .detail-icon::after { transform: rotate(0); }
 
 .gallery > li { min-width: 0; scroll-snap-align: start; }
 .gallery img { aspect-ratio: 1.37; background: #322922; }
+.gallery .gallery-salon { object-position: center 58%; }
 .gallery figcaption { margin-top: 8px; color: var(--muted-light); font-size: .87rem; }
 
 .reviews {
@@ -713,8 +719,8 @@ details[open] .detail-icon::after { transform: rotate(0); }
   }
 
   .hero-shot-main { grid-column: span 2; grid-row: auto; }
-  .hero-shot-main img { object-position: 51% 48%; transform: none; }
-  .hero-shot-cellar { animation: none; }
+  .hero-shot-main img { object-position: center 61%; transform: none; }
+  .hero-shot-kitchen { animation: none; }
 
   .menu-layout, .reviews-layout, .visit-layout { grid-template-columns: 1fr; gap: 26px; }
   .menu-intro .text-link { margin-top: 4px; }

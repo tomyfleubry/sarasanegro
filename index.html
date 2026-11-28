@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="Vista del salón de Sarasanegro con sus lámparas encendidas">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="site.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="site.js?v=6" defer></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -39,6 +39,13 @@
   <main id="contenido">
     <section class="salon-intro" aria-labelledby="hero-title">
       <div class="salon-stage">
+        <svg class="salon-clip" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="salon-aperture" clipPathUnits="userSpaceOnUse">
+              <path d="M0 237.5 Q104 237.5 104 -0.5 Q104 -237.5 0 -237.5 Q-104 -237.5 -104 -0.5 Q-104 237.5 0 237.5 Z"/>
+            </clipPath>
+          </defs>
+        </svg>
         <picture class="salon-portal" aria-hidden="true">
           <source media="(max-width: 760px)" srcset="assets/salon-movil.webp">
           <img src="assets/salon.webp" width="1560" height="1040" fetchpriority="high" alt="">
@@ -74,13 +81,13 @@
 
       <div class="hero-mosaic">
         <div class="hero-shot hero-shot-main">
-          <img src="assets/salon.webp" srcset="assets/salon-movil.webp 720w, assets/salon.webp 1560w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 54vw, 42vw" width="1560" height="1040" alt="Salón de Sarasanegro con lámparas cálidas, paredes de ladrillo y un arco">
+          <img src="assets/plato-servicio.webp" width="683" height="1024" decoding="async" alt="Un plato de pescado servido en una mesa de Sarasanegro">
         </div>
-        <div class="hero-shot hero-shot-cellar">
-          <img src="assets/cava.webp" width="960" height="640" alt="Mesa de la cava, rodeada de estantes con botellas">
+        <div class="hero-shot hero-shot-kitchen">
+          <img src="assets/equipo-cocina.webp" width="1100" height="1466" decoding="async" alt="Tres cocineros terminan de emplatar en la cocina">
         </div>
-        <div class="hero-shot hero-shot-food">
-          <img src="assets/plato.webp" width="940" height="626" alt="Platos blancos con una preparación emplatada al centro">
+        <div class="hero-shot">
+          <img src="assets/pesca.webp" width="767" height="432" decoding="async" alt="Un pescado entero sobre una bandeja de madera">
         </div>
       </div>
     </section>
@@ -184,7 +191,13 @@
             <button type="button" aria-label="Foto siguiente" aria-controls="fotos" data-gallery-next><span aria-hidden="true">→</span></button>
           </div>
         </div>
-        <ul class="gallery" id="fotos" role="list" tabindex="0" aria-label="Fotos del salón, la cava y la cocina">
+        <ul class="gallery" id="fotos" role="list" tabindex="0" aria-label="Fotos del salón y la cava">
+          <li>
+            <figure>
+              <img class="gallery-salon" src="assets/salon-mesas.webp" width="1100" height="1376" loading="lazy" decoding="async" alt="Mesas del salón frente al arco y estantes iluminados">
+              <figcaption>El salón</figcaption>
+            </figure>
+          </li>
           <li>
             <figure>
               <img src="assets/cava.webp" width="960" height="640" loading="lazy" decoding="async" alt="Mesa larga de madera con copas y botellas de vino alrededor">
@@ -193,20 +206,8 @@
           </li>
           <li>
             <figure>
-              <img src="assets/mesa.webp" width="1050" height="1050" loading="lazy" decoding="async" alt="Mesa servida con platos, copas y pan">
-              <figcaption>En la mesa</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="assets/plato.webp" width="940" height="626" loading="lazy" decoding="async" alt="Primer plano de un plato de Sarasanegro">
-              <figcaption>De la cocina</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="assets/salon.webp" srcset="assets/salon-movil.webp 720w, assets/salon.webp 1560w" sizes="(max-width: 760px) 80vw, 42vw" width="1560" height="1040" loading="lazy" decoding="async" alt="Vista del salón con iluminación cálida y mesas junto a la barra">
-              <figcaption>El salón</figcaption>
+              <img src="assets/fernanda-cava.webp" width="1024" height="772" loading="lazy" decoding="async" alt="Fernanda Sarasa en la cava, detrás de una fila de copas">
+              <figcaption>Fernanda Sarasa en la cava</figcaption>
             </figure>
           </li>
         </ul>
