@@ -135,56 +135,6 @@ function syncHeroDrift() {
 desktopMotion.addEventListener("change", syncHeroDrift);
 syncHeroDrift();
 
-const sequence = document.querySelector("[data-dining-sequence]");
-const sequenceFrames = sequence.querySelector(".sequence-frames");
-const sequenceSlides = [...sequenceFrames.children];
-const sequenceMotion = window.matchMedia(
-  "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)",
-);
-let sequenceFrame = 0;
-let currentSlide = 0;
-
-function updateSequence() {
-  sequenceFrame = 0;
-  const track = sequence.getBoundingClientRect();
-  const frame = sequenceFrames.getBoundingClientRect();
-  const pinnedTop = parseFloat(getComputedStyle(sequenceFrames).top);
-  const travel = track.height - frame.height;
-  if (travel <= 0 || !Number.isFinite(pinnedTop)) return;
-
-  const progress = (pinnedTop - track.top) / travel;
-  const nextSlide = Math.max(0, Math.min(sequenceSlides.length - 1, Math.floor(progress * sequenceSlides.length)));
-
-  if (nextSlide === currentSlide) return;
-
-  sequenceSlides[currentSlide].classList.remove("is-current");
-  sequenceSlides[nextSlide].classList.add("is-current");
-  currentSlide = nextSlide;
-}
-
-function requestSequence() {
-  if (!sequenceFrame) sequenceFrame = window.requestAnimationFrame(updateSequence);
-}
-
-function syncSequence() {
-  sequence.toggleAttribute("data-scroll-active", sequenceMotion.matches);
-
-  if (sequenceMotion.matches) {
-    window.addEventListener("scroll", requestSequence, { passive: true });
-    window.addEventListener("resize", requestSequence);
-    requestSequence();
-    return;
-  }
-
-  window.removeEventListener("scroll", requestSequence);
-  window.removeEventListener("resize", requestSequence);
-  window.cancelAnimationFrame(sequenceFrame);
-  sequenceFrame = 0;
-}
-
-sequenceMotion.addEventListener("change", syncSequence);
-syncSequence();
-
 const gallery = document.querySelector(".gallery");
 const controls = document.querySelector(".gallery-controls");
 const prev = controls.querySelector("[data-gallery-prev]");

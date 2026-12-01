@@ -10,12 +10,12 @@ Propuesta web de Nexvia para Sarasanegro, restaurante de cocina de mar en Mar de
 - La barra conserva el acceso a **Reservá** durante el zoom. Con JavaScript desactivado o movimiento reducido, la apertura muestra el nombre y la foto completos desde el inicio. El mosaico de la pesca, la cocina y el plato servido continúa debajo.
 - La carta presenta grupos desplegables con HTML nativo. La degustación tiene sus siete pasos y su precio publicado. La carta oficial da acceso a vinos, bebidas e infusiones.
 - El título se revela al entrar. La foto del emplatado conserva un encuadre fijo en el mosaico.
-- Después de la carta, «De la cocina a la mesa» mantiene fijo el marco en escritorio mientras el desplazamiento encadena tres fotos reales con fundidos. La secuencia acompaña el desplazamiento en ambos sentidos. En celular, sin JavaScript y con movimiento reducido se muestran las tres fotos sin fijación. La galería conserva su desplazamiento con ajuste nativo y botones.
+- Después de la carta, «De la cocina a la mesa» muestra una foto de la cocina a todo el ancho, seguida por el emplatado y la mesa en dos columnas. En pantallas angostas las tres fotos se muestran en una columna. Todas avanzan con el desplazamiento normal de la página. La galería conserva su desplazamiento con ajuste nativo y botones.
 - El mapa está embebido y tiene enlace directo a la ficha. El sitio es estático y usa rutas relativas para GitHub Pages.
 
 Referencias visuales del estudio [LCS, mosaico gastronómico](https://www.tiktok.com/@lcsdesignstudio/photo/7695211598603963669) y [LCS, portada y profundidad en capas](https://www.tiktok.com/@lcsdesignstudio/photo/7693790922756214068).
 
-Referencias de movimiento [MOTION/LAB, Zoom-through Hero](https://motionlab.one/demos/zoom-through-hero/) y [Capa Zero, desplazamiento con marco fijo](https://www.tiktok.com/@capazeroo/video/7712869300029148434).
+Referencia de movimiento para la apertura [MOTION/LAB, Zoom-through Hero](https://motionlab.one/demos/zoom-through-hero/).
 
 ## Fuentes verificadas el 27 de noviembre de 2026
 
@@ -57,6 +57,5 @@ La página muestra diez tomas distintas de Sarasanegro, optimizadas en WebP. La 
 - Chrome en 11 anchos entre 320 y 1920 px, con capturas revisadas en 390 y 1440 px.
 - Pruebas de teclado, enlaces de WhatsApp, carga de imágenes, carta desplegable, galería, modo sin JavaScript y preferencia de movimiento reducido.
 - Auditoría automatizada con axe en los elementos de la página. Google administra el contenido del mapa embebido.
-- Secuencia verificada en Chrome en ambos sentidos, incluida la salida del marco fijo. Las fotos se ven sin fijación en 320 y 390 px, en ventanas bajas, sin JavaScript y con movimiento reducido. Se revisaron los encuadres y el contraste de los pies de foto.
 - Apertura del salón verificada en seis anchos de 320 a 1920 px. Se comprobó que el zoom sea reversible, cubra la pantalla, permita llegar a la carta directamente y mantenga la reserva visible. Se revisaron la nitidez del contorno SVG, la separación del flotante y la versión estática.
 - En la revisión del recorte se comprobó en Chrome, de 320 a 1920 px, que la foto llega al borde interior de la O y llena la pantalla al finalizar el zoom. Las diez imágenes de la página cargan en todos los tamaños revisados.

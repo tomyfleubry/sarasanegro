@@ -502,39 +502,15 @@ details[open] .detail-icon::after { transform: rotate(0); }
   font-size: .87rem;
 }
 
-@media (min-width: 900px) {
-  .sequence-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .sequence-track[data-scroll-active] {
-    --frame-height: clamp(360px, 69svh, 710px);
-    --scroll-travel: clamp(510px, 88svh, 780px);
-    min-height: calc(var(--frame-height) + 42px + var(--scroll-travel));
+@media (min-width: 761px) {
+  .sequence-frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2.2vw, 32px);
   }
 
-  .sequence-track[data-scroll-active] .sequence-frames {
-    position: sticky;
-    top: calc(var(--header-height) + clamp(14px, 3svh, 40px));
-    display: block;
-    height: calc(var(--frame-height) + 42px);
-    background: var(--paper);
-  }
-
-  .sequence-track[data-scroll-active] .sequence-slide {
-    position: absolute;
-    inset: 0;
-  }
-
-  .sequence-track[data-scroll-active] .sequence-slide img {
-    height: var(--frame-height);
-    aspect-ratio: auto;
-    opacity: 0;
-    transition: opacity .34s ease;
-  }
-
-  .sequence-track[data-scroll-active] .sequence-slide.is-current img { opacity: 1; }
-  .sequence-track[data-scroll-active] .sequence-slide:not(.is-current) figcaption { visibility: hidden; }
+  .sequence-slide:first-child { grid-column: 1 / -1; }
+  .sequence-slide img { aspect-ratio: 3 / 2; }
+  .sequence-slide:first-child img { aspect-ratio: 2 / 1; }
 }
 
 .place { padding-block: var(--space-section); }
