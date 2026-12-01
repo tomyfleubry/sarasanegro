@@ -496,12 +496,6 @@ details[open] .detail-icon::after { transform: rotate(0); }
 .sequence-slide:nth-child(2) img { object-position: center 57%; }
 .sequence-slide:nth-child(3) img { object-position: center 38%; }
 
-.sequence-slide figcaption {
-  padding-block: 9px 11px;
-  color: var(--muted-dark);
-  font-size: .87rem;
-}
-
 @media (min-width: 761px) {
   .sequence-frames {
     grid-template-columns: repeat(2, minmax(0, 1fr));
